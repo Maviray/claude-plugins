@@ -10,8 +10,8 @@ the library's components, parameters and theme tokens instead of hand-writing ma
 
 | Plugin | Library | Skills | What Claude learns |
 |---|---|---|---|
-| `maviray-material` | [Maviray.Blazor.Components.Material](https://github.com/Maviray/blazor-ui-kit) | `maviray-blazor-components` | Every Mavi* component: parameters, methods, events, data models and usage, so it reaches for the library before writing its own HTML. |
-| | | `material-css-styling` | Styling with the library's Tailwind 4 theme tokens and Material Design patterns, instead of raw hex values or stock palette colours. |
+| `maviray-material` | [Maviray.Blazor.Components.Material](https://github.com/Maviray/blazor-ui-kit) | `maviray-blazor-components` | Every Mavi* component: parameters, methods, events, data models, keyboard and screen reader behaviour, and usage, so it reaches for the library before writing its own HTML. It also maps each component that 1.0 removed to the one that replaces it. |
+| | | `material-css-styling` | Styling with the library's Tailwind 4 theme tokens, including the role colour tokens, and Material Design patterns, instead of raw hex values or stock palette colours. |
 | `maviray-grid` | [MaviGrid](https://github.com/Maviray/blazor-ui-kit-pro) (`Maviray.Blazor.Components.Pro.Grid.*`) | `mavi-grid` | Server-paged data grids built from a model class: paging, sorting, filtering, column widths, row and header menus, selection, access policies and audit. Install it together with `maviray-material`. |
 
 Claude picks a skill when your request matches its description, for example "add a grid of orders" or "build a form
@@ -61,10 +61,12 @@ In Claude Code:
 
 ## Updates
 
-Each plugin follows its library's `main` branch, which matches the library's latest release. To get the newest skills:
+Each plugin follows its library's `main` branch, which matches the library's latest release. Update the plugins when you
+update the library packages, so the skills describe the version you use. To get the newest skills:
 
 ```
 claude plugin marketplace update maviray
+claude plugin update maviray-material@maviray
 claude plugin update maviray-grid@maviray
 ```
 

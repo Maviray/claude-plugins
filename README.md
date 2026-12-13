@@ -12,7 +12,7 @@ the library's components, parameters and theme tokens instead of hand-writing ma
 |---|---|---|---|
 | `maviray-material` | [Maviray.Blazor.Components.Material](https://github.com/Maviray/blazor-ui-kit) | `maviray-blazor-components` | Every Mavi* component: parameters, methods, events, data models, keyboard and screen reader behaviour, and usage, so it reaches for the library before writing its own HTML. It also maps each component that 1.0 removed to the one that replaces it. |
 | | | `material-css-styling` | Styling with the library's Tailwind 4 theme tokens, including the role colour tokens, and Material Design patterns, instead of raw hex values or stock palette colours. |
-| `maviray-grid` | [MaviGrid](https://github.com/Maviray/blazor-ui-kit-pro) (`Maviray.Blazor.Components.Pro.Grid.*`) | `mavi-grid` | Server-paged data grids built from a model class: paging, sorting, filtering, column widths, row and header menus, selection, access policies and audit. Install it together with `maviray-material`. |
+| `maviray-grid` | [MaviGrid](https://github.com/Maviray/blazor-ui-kit-pro) (`Maviray.Blazor.Components.Pro.Grid.*`) | `mavi-grid` | Server-paged data grids built from a model class: paging, sorting, filtering, column widths, hidden columns, the toolbar with its grid menu, row menus, links and buttons in cells, selection, the empty, error and loading states, access policies and audit. Install it together with `maviray-material`. |
 
 Claude picks a skill when your request matches its description, for example "add a grid of orders" or "build a form
 with a date picker". You can also run one directly, for example `/maviray-grid:mavi-grid`.

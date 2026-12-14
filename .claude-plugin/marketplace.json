@@ -4,7 +4,7 @@
     "name": "Maviray",
     "url": "https://github.com/Maviray"
   },
-  "description": "Claude Code skills for the Maviray Blazor component libraries.",
+  "description": "Claude Code skills for Maviray's libraries: the Blazor component libraries and the Maviray.Mapper object mapper.",
   "plugins": [
     {
       "name": "maviray-material",
@@ -25,6 +25,17 @@
         "source": "git-subdir",
         "url": "https://github.com/Maviray/blazor-ui-kit-pro.git",
         "path": "plugins/maviray-grid",
+        "ref": "main"
+      }
+    },
+    {
+      "name": "maviray-mapper",
+      "description": "Maviray.Mapper, the in-memory object mapper: profiles, configuration, IObjectMapper, the AddMapper registration, and the behaviour and errors to expect.",
+      "category": "development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Maviray/mapper.git",
+        "path": "plugins/maviray-mapper",
         "ref": "main"
       }
     }

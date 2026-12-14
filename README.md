@@ -2,9 +2,10 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A [Claude Code](https://code.claude.com/docs/en/overview) plugin marketplace for the Maviray Blazor component
-libraries. Its skills teach Claude Code how to build with Maviray components in your own project. With them, Claude uses
-the library's components, parameters and theme tokens instead of hand-writing markup or guessing at the API.
+A [Claude Code](https://code.claude.com/docs/en/overview) plugin marketplace for Maviray's libraries. Its skills teach
+Claude Code how to use them in your own project. With them, Claude uses each library's real API, such as the Blazor
+components' parameters and theme tokens or the mapper's profiles, instead of hand-writing what the library already does
+or guessing at its API.
 
 ## Plugins
 
@@ -13,9 +14,10 @@ the library's components, parameters and theme tokens instead of hand-writing ma
 | `maviray-material` | [Maviray.Blazor.Components.Material](https://github.com/Maviray/blazor-ui-kit) | `maviray-blazor-components` | Every Mavi* component: parameters, methods, events, data models, keyboard and screen reader behaviour, and usage, so it reaches for the library before writing its own HTML. It also maps each component that 1.0 removed to the one that replaces it. |
 | | | `material-css-styling` | Styling with the library's Tailwind 4 theme tokens, including the role colour tokens, and Material Design patterns, instead of raw hex values or stock palette colours. |
 | `maviray-grid` | [MaviGrid](https://github.com/Maviray/blazor-ui-kit-pro) (`Maviray.Blazor.Components.Pro.Grid.*`) | `mavi-grid` | Server-paged data grids built from a model class: paging, sorting, filtering, column widths, hidden columns, the toolbar with its grid menu, row menus, links and buttons in cells, selection, the empty, error and loading states, access policies and audit. Install it together with `maviray-material`. |
+| `maviray-mapper` | [Maviray.Mapper](https://github.com/Maviray/mapper) (`Maviray.Mapper`, `Maviray.Mapper.DependencyInjection`) | `maviray-mapper` | Object mapping with profiles: `CreateMap`, `ForMember`, `ForCtorParam`, `ForPath`, `MappingConfiguration`, `IObjectMapper` and `services.AddMapper`. It covers the behaviour that differs from AutoMapper, the common mistakes, the errors, and installing from the Maviray feed. |
 
-Claude picks a skill when your request matches its description, for example "add a grid of orders" or "build a form
-with a date picker". You can also run one directly, for example `/maviray-grid:mavi-grid`.
+Claude picks a skill when your request matches its description, for example "add a grid of orders", "build a form
+with a date picker" or "map these entities to DTOs". You can also run one directly, for example `/maviray-grid:mavi-grid`.
 
 ## Requirements
 
@@ -35,7 +37,8 @@ Commit this to your project's `.claude/settings.json`, keeping only the plugins 
   },
   "enabledPlugins": {
     "maviray-material@maviray": true,
-    "maviray-grid@maviray": true
+    "maviray-grid@maviray": true,
+    "maviray-mapper@maviray": true
   }
 }
 ```
@@ -45,6 +48,7 @@ Each developer trusts the folder when Claude Code asks, then installs the plugin
 ```
 claude plugin install maviray-material@maviray --scope project
 claude plugin install maviray-grid@maviray --scope project
+claude plugin install maviray-mapper@maviray --scope project
 ```
 
 ### For yourself
@@ -55,6 +59,7 @@ In Claude Code:
 /plugin marketplace add Maviray/claude-plugins
 /plugin install maviray-material@maviray
 /plugin install maviray-grid@maviray
+/plugin install maviray-mapper@maviray
 ```
 
 `claude plugin list` (or `/plugin`) shows what is installed.
@@ -80,7 +85,8 @@ describe, so they can't fall behind it. This repository only lists the plugins, 
 
 - Report a skill that's wrong or missing something, or improve one, in its library's repository: `plugins/maviray-material`
   in [blazor-ui-kit](https://github.com/Maviray/blazor-ui-kit), `plugins/maviray-grid` in
-  [blazor-ui-kit-pro](https://github.com/Maviray/blazor-ui-kit-pro).
+  [blazor-ui-kit-pro](https://github.com/Maviray/blazor-ui-kit-pro), `plugins/maviray-mapper` in
+  [mapper](https://github.com/Maviray/mapper).
 - To add a plugin to the catalog, add an entry to `.claude-plugin/marketplace.json` with a `git-subdir` source pointing
   at the plugin's folder, then run `claude plugin validate .` before opening a pull request.
 
@@ -94,3 +100,4 @@ The plugins' content comes from their libraries' repositories, which set its ter
 - `maviray-material`: MIT, like the Material library.
 - `maviray-grid`: the [blazor-ui-kit-pro license](https://github.com/Maviray/blazor-ui-kit-pro/blob/main/LICENSE.txt).
   MaviGrid itself requires a paid license.
+- `maviray-mapper`: MIT, like Maviray.Mapper.

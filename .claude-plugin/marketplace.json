@@ -4,7 +4,7 @@
     "name": "Maviray",
     "url": "https://github.com/Maviray"
   },
-  "description": "Claude Code skills for Maviray's libraries: the Blazor component libraries and the Maviray.Mapper object mapper.",
+  "description": "Claude Code skills for Maviray's libraries: the Blazor component libraries, the Maviray.Mapper object mapper and the Maviray.Pdf document library.",
   "plugins": [
     {
       "name": "maviray-material",
@@ -36,6 +36,17 @@
         "source": "git-subdir",
         "url": "https://github.com/Maviray/mapper.git",
         "path": "plugins/maviray-mapper",
+        "ref": "main"
+      }
+    },
+    {
+      "name": "maviray-pdf",
+      "description": "Maviray.Pdf, the library for PDF documents from C#: layout, tables, text and fonts, images, links and contents pages, PDF/A and Factur-X e-invoices, installing, and the errors to expect.",
+      "category": "development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Maviray/pdf.git",
+        "path": "plugins/maviray-pdf",
         "ref": "main"
       }
     }
